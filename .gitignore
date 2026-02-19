@@ -1,0 +1,10 @@
+.idea
+.venv
+.venv*
+__pycache__
+dist
+*.egg-info
+.pytest_cache
+_build
+build
+src/erbsland/ansi_convert/_version.py

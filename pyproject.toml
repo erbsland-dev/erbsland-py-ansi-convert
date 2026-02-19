@@ -1,0 +1,59 @@
+[project]
+name = "erbsland-ansi-convert"
+description = "ANSI terminal emulation and conversion to ANSI, HTML, and plain text"
+authors = [{ name = "Tobias Erbsland / Erbsland DEV", email = "info@erbsland.dev" }]
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+dependencies = []
+dynamic = ["version"]
+keywords = ["ansi", "terminal", "html", "converter", "emulator"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "License :: OSI Approved :: Apache Software License",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Software Development :: Libraries",
+    "Topic :: Terminals",
+]
+
+[project.urls]
+Homepage = "https://github.com/erbsland-dev/erbsland-py-ansi-convert"
+Issues = "https://github.com/erbsland-dev/erbsland-py-ansi-convert/issues"
+Documentation = "https://ansi-convert.erbsland.dev/"
+
+[project.scripts]
+erbsland-ansi-convert = "erbsland.ansi_convert._cli:main"
+
+[build-system]
+requires = ["hatchling", "hatch-vcs"]
+build-backend = "hatchling.build"
+
+[tool.hatch.envs.test]
+dependencies = ["pytest"]
+
+[tool.hatch.version]
+source = "vcs"
+
+[tool.hatch.envs.test.scripts]
+run = "pytest"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/erbsland"]
+
+[tool.hatch.build.hooks.vcs]
+version-file = "src/erbsland/ansi_convert/_version.py"
+
+[tool.hatch.metadata]
+allow-ambiguous-features = true
+sources = ["src"]
+
+[tool.pytest.ini_options]
+minversion = "8.0"
+addopts = "-ra -q"
+testpaths = ["tests"]
+pythonpath = ["src"]

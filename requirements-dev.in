@@ -1,0 +1,4 @@
+pytest
+black
+hatch
+hatch-vcs
