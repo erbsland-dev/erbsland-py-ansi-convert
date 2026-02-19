@@ -1,0 +1,211 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ANSI-Conversion via Terminal Emulation &mdash; ANSI-Conversion via Terminal Emulation 1.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=80d5e7a1" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=f2a433a1"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="_static/copybutton.js?v=f281be69"></script>
+      <script src="_static/design-tabs.js?v=f930bc37"></script>
+      <script src="https://erbsland.dev/ext/fa7/js/all.min.js"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="API Reference" href="api-reference.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="#" class="icon icon-home">
+            ANSI-Conversion via Terminal Emulation
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="api-reference.html">API Reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="requirements.html">Requirements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="contribute/index.html">Contributing Guidelines</a></li>
+<li class="toctree-l1"><a class="reference internal" href="contribute/code-of-conduct.html">Code of Conduct</a></li>
+<li class="toctree-l1"><a class="reference internal" href="contribute/code-style.html">ErbslandDEV Python Code Style</a></li>
+<li class="toctree-l1"><a class="reference internal" href="contribute/write-a-unittest.html">How to Write a New Unit Test</a></li>
+<li class="toctree-l1"><a class="reference internal" href="license.html">License</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="#">ANSI-Conversion via Terminal Emulation</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="#" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">ANSI-Conversion via Terminal Emulation</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/index.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="ansi-conversion-via-terminal-emulation">
+<h1>ANSI-Conversion via Terminal Emulation<a class="headerlink" href="#ansi-conversion-via-terminal-emulation" title="Link to this heading"></a></h1>
+<p><cite>erbsland-ansi-convert</cite> is a Python library that emulates ANSI terminal output and
+converts the resulting screen + history to plain text, ANSI text, or HTML.</p>
+<section id="features">
+<h2>Features<a class="headerlink" href="#features" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>Simulates a configurable terminal screen and scroll-back history.</p></li>
+<li><p>Parses common ANSI cursor, erase, style, and color sequences.</p></li>
+<li><p>Exports compact plain text, ANSI text, or HTML outputs.</p></li>
+</ul>
+</section>
+<section id="quick-start">
+<h2>Quick Start<a class="headerlink" href="#quick-start" title="Link to this heading"></a></h2>
+<section id="installation">
+<h3>Installation<a class="headerlink" href="#installation" title="Link to this heading"></a></h3>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span>erbsland-ansi-convert
+</pre></div>
+</div>
+</section>
+<section id="usage">
+<h3>Usage<a class="headerlink" href="#usage" title="Link to this heading"></a></h3>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span> <span class="nn">erbsland.ansi_convert</span> <span class="kn">import</span> <span class="n">Terminal</span>
+
+<span class="n">terminal</span> <span class="o">=</span> <span class="n">Terminal</span><span class="p">()</span>
+<span class="n">terminal</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\x1b</span><span class="s2">[31mHello</span><span class="se">\x1b</span><span class="s2">[0m&quot;</span><span class="p">)</span>
+
+<span class="n">terminal</span><span class="o">.</span><span class="n">to_text</span><span class="p">()</span>
+<span class="n">terminal</span><span class="o">.</span><span class="n">to_ansi</span><span class="p">()</span>
+<span class="n">terminal</span><span class="o">.</span><span class="n">to_html</span><span class="p">()</span>
+</pre></div>
+</div>
+</section>
+</section>
+</section>
+<section id="contents">
+<h1>Contents<a class="headerlink" href="#contents" title="Link to this heading"></a></h1>
+<div class="toctree-wrapper compound">
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="api-reference.html">API Reference</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="api-reference.html#erbsland.ansi_convert.ANSIParser"><code class="docutils literal notranslate"><span class="pre">ANSIParser</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="api-reference.html#erbsland.ansi_convert.AnsiConverter"><code class="docutils literal notranslate"><span class="pre">AnsiConverter</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="api-reference.html#erbsland.ansi_convert.Character"><code class="docutils literal notranslate"><span class="pre">Character</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="api-reference.html#erbsland.ansi_convert.CharacterStyle"><code class="docutils literal notranslate"><span class="pre">CharacterStyle</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="api-reference.html#erbsland.ansi_convert.Converter"><code class="docutils literal notranslate"><span class="pre">Converter</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="api-reference.html#erbsland.ansi_convert.Cursor"><code class="docutils literal notranslate"><span class="pre">Cursor</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="api-reference.html#erbsland.ansi_convert.HtmlConverter"><code class="docutils literal notranslate"><span class="pre">HtmlConverter</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="api-reference.html#erbsland.ansi_convert.ScreenBuffer"><code class="docutils literal notranslate"><span class="pre">ScreenBuffer</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="api-reference.html#erbsland.ansi_convert.Terminal"><code class="docutils literal notranslate"><span class="pre">Terminal</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="api-reference.html#erbsland.ansi_convert.TextConverter"><code class="docutils literal notranslate"><span class="pre">TextConverter</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="requirements.html">Requirements</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="requirements.html#runtime-requirements">Runtime Requirements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="requirements.html#development-requirements">Development Requirements</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="contribute/index.html">Contributing Guidelines</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="contribute/index.html#code-of-conduct">Code of Conduct</a></li>
+<li class="toctree-l2"><a class="reference internal" href="contribute/index.html#how-you-can-contribute">How You Can Contribute</a></li>
+<li class="toctree-l2"><a class="reference internal" href="contribute/index.html#pull-requests">Pull Requests</a></li>
+<li class="toctree-l2"><a class="reference internal" href="contribute/index.html#about-the-use-of-artificial-intelligence">About the Use of Artificial Intelligence</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="contribute/code-of-conduct.html">Code of Conduct</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="contribute/code-of-conduct.html#our-commitment">Our Commitment</a></li>
+<li class="toctree-l2"><a class="reference internal" href="contribute/code-of-conduct.html#our-standards">Our Standards</a></li>
+<li class="toctree-l2"><a class="reference internal" href="contribute/code-of-conduct.html#our-responsibilities">Our Responsibilities</a></li>
+<li class="toctree-l2"><a class="reference internal" href="contribute/code-of-conduct.html#scope">Scope</a></li>
+<li class="toctree-l2"><a class="reference internal" href="contribute/code-of-conduct.html#reporting-and-enforcement">Reporting and Enforcement</a></li>
+<li class="toctree-l2"><a class="reference internal" href="contribute/code-of-conduct.html#enforcement-guidelines">Enforcement Guidelines</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="contribute/code-style.html">ErbslandDEV Python Code Style</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="contribute/code-style.html#code-format-with-black">Code Format with Black</a></li>
+<li class="toctree-l2"><a class="reference internal" href="contribute/code-style.html#api-documentation">API Documentation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="contribute/code-style.html#file-size-limits">File Size Limits</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="contribute/write-a-unittest.html">How to Write a New Unit Test</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="contribute/write-a-unittest.html#file-structure">File Structure</a></li>
+<li class="toctree-l2"><a class="reference internal" href="contribute/write-a-unittest.html#guidelines">Guidelines</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="license.html">License</a></li>
+</ul>
+</div>
+</section>
+<section id="indices-and-tables">
+<h1>Indices and Tables<a class="headerlink" href="#indices-and-tables" title="Link to this heading"></a></h1>
+<ul class="simple">
+<li><p><a class="reference internal" href="genindex.html"><span class="std std-ref">Index</span></a></p></li>
+<li><p><a class="reference internal" href="py-modindex.html"><span class="std std-ref">Module Index</span></a></p></li>
+<li><p><a class="reference internal" href="search.html"><span class="std std-ref">Search Page</span></a></p></li>
+</ul>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="api-reference.html" class="btn btn-neutral float-right" title="API Reference" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Tobias Erbsland - Erbsland DEV.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>
